@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Автосимулятор: місто і ПДД України</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <div id="cab">
@@ -41,6 +41,7 @@
 <div id="menu" class="overlay">
   <div class="card">
     <h1>🚗 Автосимулятор: місто + ПДД України</h1>
+    <p style="color:#7dff9a;font-size:13px">Версія 3 (піші, переїзд, АЗС, погода)</p>
     <p>Їдь містом, дотримуйся світлофорів, знаків і розмітки. За порушення знімаються бали, а після перехресть задаються питання з ПДД.</p>
     <p><b>Обери авто:</b></p>
     <div id="carPick"><button data-c="0">🚗 Мала<br><small>швидка, маневрена, 35 л</small></button><button data-c="1" class="sel">🚙 Седан<br><small>універсал, 50 л</small></button><button data-c="2">🚐 Джип<br><small>важкий, високий, 70 л</small></button></div>
@@ -60,6 +61,7 @@
 </div>
 <div id="quiz" class="overlay" hidden><div class="card"><h3>📚 Питання з ПДД</h3><p id="qq"></p><div id="qo"></div><p id="qe"></p><button class="big" id="qc" hidden>Продовжити</button></div></div>
 <div id="end" class="overlay" hidden><div class="card"><h1>❌ Іспит не складено</h1><p>Бали закінчилися. Повтори правила й спробуй ще!</p><button class="big" onclick="location.reload()">Спробувати знову</button></div></div>
-<script src="script.js"></script>
+<script>window.onerror=function(m,s,l){var d=document.createElement("div");d.style.cssText="position:fixed;top:0;left:0;right:0;background:#c00;color:#fff;padding:8px;z-index:999;font:13px monospace";d.textContent="Помилка: "+m+" (рядок "+l+")";document.body.appendChild(d)}</script>
+<script src="script.js?v=3"></script>
 </body>
 </html>
