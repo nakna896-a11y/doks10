@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Автосимулятор: місто і ПДД України</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="cab">
+  <div id="windshield">
+    <canvas id="scene"></canvas>
+    <div id="hud"><div id="limitSign">50</div><div id="score">Бали: 100</div><div id="wx"></div></div>
+    <div id="toast"></div>
+    <div id="mirror"><canvas id="mC" width="240" height="60"></canvas></div>
+    <canvas id="mL" class="side" width="90" height="70"></canvas>
+    <canvas id="mR" class="side" width="90" height="70"></canvas>
+    <div id="flash"></div>
+  </div>
+  <div id="dash">
+    <canvas id="gauges" width="420" height="190"></canvas>
+    <div id="wheelBox"><div id="wheel"><i></i></div></div>
+    <div id="panel">
+      <div class="row">
+        <button data-a="engine">🔑 Двигун (I)</button>
+        <button data-a="sL">⬅ (Q)</button>
+        <button data-a="haz">⚠ (H)</button>
+        <button data-a="sR">➡ (E)</button>
+        <button data-a="lights">💡 (L)</button>
+        <button data-a="high">🔆 Дальнє (K)</button>
+        <button data-a="wipers">🌧 (V)</button>
+        <button data-a="horn">📯 (C)</button>
+        <button data-a="belt">🔒 (B)</button>
+        <button data-a="hb">✋ Ручник (Пробіл)</button>
+      </div>
+      <div class="hint" id="hint"></div>
+    </div>
+  </div>
+</div>
+
+<div id="menu" class="overlay">
+  <div class="card">
+    <h1>🚗 Автосимулятор: місто + ПДД України</h1>
+    <p>Їдь містом, дотримуйся світлофорів, знаків і розмітки. За порушення знімаються бали, а після перехресть задаються питання з ПДД.</p>
+    <p><b>Обери авто:</b></p>
+    <div id="carPick"><button data-c="0">🚗 Мала<br><small>швидка, маневрена, 35 л</small></button><button data-c="1" class="sel">🚙 Седан<br><small>універсал, 50 л</small></button><button data-c="2">🚐 Джип<br><small>важкий, високий, 70 л</small></button></div>
+    <p><b>Коробка передач:</b></p>
+    <button class="big" id="startM">⚙️ Механіка</button>
+    <button class="big" id="startA">🅰️ Автомат</button>
+    <div class="help">
+      <b>Керування (клавіатура):</b><br>
+      ↑ / W — вперед (газ) · ↓ / S — гальмо і назад · ← → / A D — кермо<br>
+      Пробіл — ручник · I — двигун · Q / E — поворотники · H — аварійка<br>
+      L — фари · K — дальнє світло · V — двірники · C — сигнал · B — ремінь<br>
+      <b>Механіка:</b> Shift — зчеплення, 1–5 передачі, 0 — нейтраль, R — задня<br>
+      <b>Автомат:</b> двигун уже заведений, просто ↑ і ↓.<br>
+      <i>Є: пішоходи, світлофори, регулювальники, «перешкода справа», шкільні зони (20), залізничні переїзди, швидка допомога, камери швидкості, дощ, туман, АЗС (стань на майданчик, заглуши двигун — заправка).<br>Обгін: увімкни лівий поворотник (Q), об'їдь повільну машину ліворуч і повернись у свою смугу. Паркування: зупинись на майданчику зі знаком P і підніми ручник.</i>
+    </div>
+  </div>
+</div>
+<div id="quiz" class="overlay" hidden><div class="card"><h3>📚 Питання з ПДД</h3><p id="qq"></p><div id="qo"></div><p id="qe"></p><button class="big" id="qc" hidden>Продовжити</button></div></div>
+<div id="end" class="overlay" hidden><div class="card"><h1>❌ Іспит не складено</h1><p>Бали закінчилися. Повтори правила й спробуй ще!</p><button class="big" onclick="location.reload()">Спробувати знову</button></div></div>
+<script src="script.js"></script>
+</body>
+</html>
